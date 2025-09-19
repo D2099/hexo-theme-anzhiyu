@@ -953,63 +953,60 @@ body[data-type='about'] #web_bg {
   opacity: 1;
 }
 
-.author-content-item.careers {
+.author-content-item.loveNotes {
   min-height: 400px;
   background-size: contain;
   background-repeat: no-repeat;
   background-position-x: right;
   background-position-y: bottom;
 }
-
-.author-content-item.careers .careers-group {
+.author-content-item.loveNotes .author-content-item-tips{
+  color: var(--anzhiyu-white)
+}
+.author-content-item.loveNotes .author-content-item-title{
+  color: var(--anzhiyu-white)
+}
+.author-content-item.loveNotes .loveNotes-group {
+  color: var(--anzhiyu-white)
   display: flex;
   flex-direction: column;
   height: 100%;
-  margin-top: 12px;
-  margin-bottom: 12px;
-}
-
-.author-content-item.careers .career-item {
-  display: flex;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: center;
 }
-
-.author-content-item.careers .career-item .circle {
-  width: 16px;
-  height: 16px;
-  margin-top: 3px;
-  margin-right: 8px;
-  border-radius: 50%;
+.author-content-item.loveNotes .loveNotes-group .name {
+  font-size: 30px;
+  font-weight: 500;
 }
-
-.author-content-item.careers .career-item .text {
-  color: var(--anzhiyu-secondtext);
+#lovetimezh{
+  font-size: 35px;
+  font-weight: 600;
 }
-
-.author-content-item.careers .careers-item {
-  display: flex;
-  align-items: center;
+#lovetimeen{
+  font-size: 50px;
+  font-weight: 700;
 }
-
-.author-content-item.careers .careers-item .circle {
-  width: 16px;
-  height: 16px;
-  margin-right: 8px;
-  border-radius: 16px;
+#loveAnniversary{
+  font-size: 30px;
+  font-weight: 500;
 }
-
-.author-content-item.careers .careers-item .name {
-  color: var(--anzhiyu-secondtext);
-}
-
-.author-content-item.careers img {
-  position: absolute;
-  left: 0;
-  bottom: 20px;
-  width: 100%;
-  transition: 0.6s;
-  z-index: -1;
+@media (max-width: 960px){
+  .author-content-item.loveNotes .loveNotes-group .name {
+    font-size: 20px;
+    font-weight: 400;
+  }
+  #lovetimezh{
+    font-size: 20px;
+    font-weight: 400;
+  }
+  #lovetimeen{
+    font-size: 28px;
+    font-weight: 500;
+  }
+  #loveAnniversary{
+    font-size: 20px;
+    font-weight: 400;
+  }
 }
 
 :root {

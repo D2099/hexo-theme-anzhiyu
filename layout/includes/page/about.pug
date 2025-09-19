@@ -7,9 +7,11 @@ if site.data.about
     - let aboutDescription = item.description || config.description
     - let helloAbout = item.helloAbout
     - let skillsTips = item.skillsTips
-    - let careers = item.careers
-    - let crrList = careers.list
-    - let crrItem = careers.item
+    // - let careers = item.careers
+    // - let crrList = careers.list
+    // - let crrItem = careers.item
+    - let loveNotes = item.loveNotes
+    - let lovetime = loveNotes.time
     - let avatarSkills = item.avatarSkills
     #about-page
       .author-box
@@ -71,22 +73,30 @@ if site.data.about
                         .skill-icon(style=`background: ${item.color}`)
                           img.no-lightbox(title=item.name, src=item.icon, alt=item.name)
                         .skill-name
-                          span=item.name 
+                          span=item.name
                   .etc ...
-        .author-content-item.careers
+        //.author-content-item.careers
+        //  .card-content
+        //    .author-content-item-tips=careers.tips
+        //    span.author-content-item-title=careers.title
+        //    .careers-group
+        //      if crrList
+        //        each career in crrList
+        //          .career-item
+        //            .circle(style=`background:${career.color ? career.color : "#357ef5"}`)
+        //            .name=career.desc
+        //      else
+        //        .careers-none
+        //    if careers.img
+        //      img.author-content-img.no-lightbox(alt=careers.tips, src=url_for(careers.img) onerror=`this.onerror=null;this.src='` + url_for(theme.error_img.flink) + `'`)
+        .author-content-item.loveNotes(style=`background: url(${loveNotes.img}) top / cover no-repeat;`)
           .card-content
-            .author-content-item-tips=careers.tips
-            span.author-content-item-title=careers.title
-            .careers-group
-              if crrList
-                each career in crrList
-                  .career-item
-                    .circle(style=`background:${career.color ? career.color : "#357ef5"}`)
-                    .name=career.desc
-              else
-                .careers-none
-            if careers.img
-              img.author-content-img.no-lightbox(alt=careers.tips, src=url_for(careers.img) onerror=`this.onerror=null;this.src='` + url_for(theme.error_img.flink) + `'`)
+            .author-content-item-tips=loveNotes.tips
+            span.author-content-item-title=loveNotes.title
+            .loveNotes-group
+              .name=loveNotes.name
+              #lovetime
+              #loveAnniversary
       
       .author-content
         if theme.LA.enable
@@ -288,6 +298,37 @@ if site.data.about
 
     script(src=url_for(theme.asset.countup_js))
     - const ck = theme.LA.ck
+    script.
+      lovetimeDate = new Date("!{lovetime}"); //感谢店长的指导，让我豁然开朗
+        function loveTime() {
+          today = new Date();
+          timeMsAll = (today.getTime() - lovetimeDate.getTime());
+          timeSecondAll = (timeMsAll / 1000); //总毫秒数
+          daysDiffer = Math.floor(timeSecondAll / (24 * 3600)); //相差天数
+          hourDiffer = Math.floor((timeSecondAll - daysDiffer * 24 * 3600) / 3600); //相差小时数
+          minDiffer = Math.floor((timeSecondAll - daysDiffer * 24 * 3600 - hourDiffer * 3600) / 60); //相差分钟数
+          //seconds= today.getSeconds();
+          seconds = Math.floor((timeSecondAll - daysDiffer * 24 * 3600 - hourDiffer * 3600 - minDiffer * 60)); //相差秒数
+          if (hourDiffer < 10) {
+              hourDiffer = "0" + hourDiffer
+          }
+          if (minDiffer < 10) {
+              minDiffer = "0" + minDiffer
+          }
+          if (seconds < 10) {
+              seconds = "0" + seconds
+          }
+          document.getElementById("lovetime").innerHTML = "<div>" + '<font id="lovetimezh">已经 </font>' + '<font id="lovetimeen">' + daysDiffer + '</font>' + '<font id="lovetimezh"> 天 </font>' + '<font id="lovetimeen">' + hourDiffer + '</font>' + '<font id="lovetimezh"> 时 </font>' + '<font id="lovetimeen">' + minDiffer + '</font>' + '<font id="lovetimezh"> 分 </font>' + '<font id="lovetimeen">' + seconds + '</font>' + '<font id="lovetimezh"> 秒 </font>' + "</div>";
+          setTimeout(loveTime, 1000);
+        }
+        function loveAnniversary() {
+          year = lovetimeDate.getFullYear();
+          month = lovetimeDate.getMonth() + 1;
+          day = lovetimeDate.getDate();
+          document.getElementById("loveAnniversary").innerHTML = "<div>" + year + "年" + month + "月" + day + "日" + "</div>";
+        }
+        loveTime()
+        loveAnniversary()
     script(defer).
       function initAboutPage() {
         fetch("https://v6-widget.51.la/v6/#{ck}/quote.js")
